@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Quiz de Firmas Electrónicas - eIDAS & Ley 6/2020</title>
+  
+  <!-- Google Fonts para tipografía premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* VARIABLES DE DISEÑO (PALETA PREMIUM OSCURA) */
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #151c2c;
+      --bg-card-hover: #1e293b;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.15);
+      --teal: #14b8a6;
+      --teal-glow: rgba(20, 184, 166, 0.15);
+      --success: #10b981;
+      --success-glow: rgba(16, 185, 129, 0.15);
+      --error: #ef4444;
+      --error-glow: rgba(239, 68, 68, 0.15);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: #223147;
+      --border-focus: #3b82f6;
+      --font-ui: 'Inter', sans-serif;
+      --font-title: 'Plus Jakarta Sans', sans-serif;
+      --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* RESET & ESTILOS GLOBALES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.5;
+      padding-bottom: calc(75px + var(--safe-area-bottom)); /* Espacio para el menú inferior */
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* CONTENEDOR PRINCIPAL AJUSTADO A MÓVIL */
+    .container {
+      width: 100%;
+      max-width: 480px; /* Tamaño perfecto de lectura en móvil */
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-logo {
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .header-logo svg {
+      width: 26px;
+      height: 26px;
+      fill: white;
+    }
+
+    h1 {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(120deg, #ffffff, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* NAVEGACIÓN INFERIOR (BOTTOM NAV) PARA MÓVIL */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(21, 28, 44, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 12px calc(8px + var(--safe-area-bottom));
+      z-index: 1000;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      flex: 1;
+      transition: color 0.2s ease, transform 0.1s ease;
+    }
+
+    .nav-tab svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-tab.active {
+      color: var(--accent);
+    }
+
+    .nav-tab.active svg {
+      transform: scale(1.1);
+      stroke: var(--accent);
+    }
+
+    /* SECCIONES */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .page-section.active {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS GENÉRICAS */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-title {
+      font-family: var(--font-title);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* SECCIÓN 1: APRENDER (DEFINICIONES) */
+    .def-card {
+      border-left: 4px solid var(--accent);
+      transition: transform 0.2s ease;
+    }
+    
+    .def-card.simple { border-left-color: var(--text-secondary); }
+    .def-card.avanzada { border-left-color: var(--accent); }
+    .def-card.cualificada { border-left-color: var(--teal); }
+    .def-card.sello { border-left-color: #a855f7; } /* Púrpura para Sello */
+
+    .def-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .simple .def-badge { background-color: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
+    .avanzada .def-badge { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .cualificada .def-badge { background-color: rgba(20, 184, 166, 0.15); color: #2dd4bf; }
+    .sello .def-badge { background-color: rgba(168, 85, 247, 0.15); color: #c084fc; }
+
+    .def-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    .def-list li {
+      display: flex;
+      gap: 8px;
+    }
+
+    .def-list li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .cualificada .def-list li::before { color: var(--teal); }
+    .sello .def-list li::before { color: #a855f7; }
+
+    /* SECCIÓN 2: COMPARATIVA */
+    .compare-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .compare-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .compare-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .compare-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .compare-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .compare-val {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .compare-val.check { color: var(--success); }
+    .compare-val.cross { color: var(--error); }
+
+    /* SECCIÓN 3: QUIZ */
+    .quiz-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), #1d4ed8);
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-family: var(--font-title);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      box-shadow: none;
+    }
+
+    .btn-secondary:active {
+      background: var(--bg-card-hover);
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 6px;
+      background-color: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-header-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin: 10px 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .option-btn {
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px; /* Ajuste para pulgar */
+    }
+
+    .option-btn:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    /* ESTADOS CORRECTO/INCORRECTO EN RESPUESTAS */
+    .option-btn.correct {
+      background-color: var(--success-glow);
+      border-color: var(--success);
+      color: white;
+      font-weight: 600;
+    }
+
+    .option-btn.incorrect {
+      background-color: var(--error-glow);
+      border-color: var(--error);
+      color: white;
+      opacity: 0.8;
+    }
+
+    .option-btn.disabled {
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .option-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .option-icon::after {
+      content: "✓";
+      color: var(--success);
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .option-btn.incorrect .option-icon::after {
+      content: "✕";
+      color: var(--error);
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    /* EXPLICACIÓN DE RESPUESTA */
+    .feedback-box {
+      margin-top: 15px;
+      padding: 14px;
+      background-color: rgba(59, 130, 246, 0.08);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      animation: slideDown 0.25s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feedback-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+
+    .feedback-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* PANTALLA DE RESULTADOS */
+    .results-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .results-circle {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--bg-card) 55%, transparent 56%), 
+                  conic-gradient(var(--accent) 0deg, var(--border) 0deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .results-score {
+      font-family: var(--font-title);
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .results-percentage {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .badge-rank {
+      background-color: rgba(20, 184, 166, 0.15);
+      color: var(--teal);
+      border: 1px solid var(--teal);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .review-errors-container {
+      margin-top: 15px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .error-review-item {
+      background-color: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .error-review-q {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .error-review-ans {
+      font-size: 0.85rem;
+      color: var(--success);
+      font-weight: 500;
+      background: var(--success-glow);
+      padding: 4px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* DISEÑO RESPONSIVO ADICIONAL */
+    @media (max-width: 360px) {
+      body {
+        font-size: 15px;
+      }
+      h1 {
+        font-size: 1.25rem;
+      }
+      .card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- CABECERA -->
+    <header>
+      <div class="header-logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+      </div>
+      <h1>Firma Electrónica</h1>
+      <div class="subtitle">Guía interactiva & Quiz eIDAS / Ley 6/2020</div>
+    </header>
+
+    <!-- PÁGINA 1: APRENDER (DEFINICIONES) -->
+    <section id="section-aprender" class="page-section active">
+      
+      <div class="card def-card simple">
+        <span class="def-badge">Simple</span>
+        <div class="card-title">Firma Electrónica Simple</div>
+        <p class="feedback-text">Son los datos en formato electrónico anejos a otros datos electrónicos o asociados de manera lógica con ellos que utiliza el firmante para firmar.</p>
+        <ul class="def-list">
+          <li><strong>Nivel de Seguridad:</strong> Escaso.</li>
+          <li><strong>Garantías:</strong> No permite garantizar fehacientemente la integridad del documento ni vincular de forma única al firmante.</li>
+          <li><strong>Ejemplos típicos:</strong> Aceptar términos haciendo un clic, firma mecanografiada al final de un correo electrónico, usar usuario y contraseña simples.</li>
+        </ul>
+      </div>
+
+      <div class="card def-card avanzada">
+        <span class="def-badge">Avanzada / Autorizada</span>
+        <div class="card-title">Firma Avanzada (o Autorizada)</div>
+        <p class="feedback-text">Firma electrónica que cumple con exigentes requisitos de vinculación técnica e integridad documental recogidos en el artículo 26 del Reglamento eIDAS.</p>
+        <ul class="def-list">
+          <li><strong>Requisitos Clave:</strong>
+            <br>1. Estar vinculada al firmante de manera única.
+            <br>2. Permitir la identificación del firmante.
+            <br>3. Creada con datos bajo control exclusivo del firmante (con alto nivel de confianza).
+            <br>4. Detectar cualquier cambio posterior en los datos.
+          </li>
+          <li><strong>Ejemplos típicos:</strong> Firma con tableta digitalizadora que registra datos biométricos (presión, velocidad), aceptación mediante SMS OTP (One-Time Password) con custodia de evidencias.</li>
+        </ul>
+      </div>
+
+      <div class="card def-card cualificada">
+        <span class="def-badge">Cualificada</span>
+        <div class="card-title">Firma Electrónica Cualificada</div>
+        <p class="feedback-text">Es una firma electrónica avanzada que se crea mediante un <strong>dispositivo cualificado de creación de firmas (QSCD)</strong> y que se basa en un <strong>certificado cualificado de firma electrónica</strong>.</p>
+        <ul class="def-list">
+          <li><strong>Valor Legal:</strong> Equivale legalmente a la firma manuscrita tradicional. Goza de presunción de integridad y autoría ("ventaja probatoria").</li>
+          <li><strong>Reconocimiento:</strong> Es válida y reconocida obligatoriamente en cualquier Estado miembro de la Unión Europea.</li>
+          <li><strong>Ejemplos típicos:</strong> Firma con DNI electrónico (DNIe), firma con tarjeta inteligente FNMT, firma cualificada centralizada en la nube (Cl@ve Firma).</li>
+        </ul>
+      </div>
+
+      <div class="card def-card sello">
+        <span class="def-badge">Sello Electrónico</span>
+        <div class="card-title">Certificado de Sello Electrónico</div>
+        <p class="feedback-text">Es un mecanismo análogo a la firma electrónica, pero diseñado específicamente para <strong>personas jurídicas</strong> (empresas, administraciones) en lugar de personas físicas.</p>
+        <ul class="def-list">
+          <li><strong>Custodio:</strong> No tiene una persona física individual como custodio directo del certificado.</li>
+          <li><strong>Finalidad:</strong> Asegurar el origen de fábrica y la integridad de documentos masivos o transacciones automatizadas de la entidad.</li>
+          <li><strong>Ejemplos típicos:</strong> Sello automático en facturas emitidas por grandes empresas (luz, teléfono), sello automático de sedes electrónicas públicas.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- PÁGINA 2: TABLA COMPARATIVA -->
+    <section id="section-tabla" class="page-section">
+      <div class="card">
+        <div class="card-title">Tabla Comparativa</div>
+        <p class="feedback-text" style="font-size:0.9rem;">
+          Resumen de diferencias técnicas y jurídicas entre los cuatro mecanismos.
+        </p>
+
+        <div class="compare-container">
+          
+          <div class="compare-row">
+            <span class="compare-label">Vinculación Única e Identificación</span>
+            <div class="compare-grid">
+              <div class="compare-item">
+                <div class="compare-name">Simple</div>
+                <div class="compare-val cross">No garantizado</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Avanzada</div>
+                <div class="compare-val check">Sí (Artículo 26)</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Cualificada</div>
+                <div class="compare-val check">Sí (Completo)</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Sello</div>
+                <div class="compare-val check">Sí (Persona Jurídica)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-row">
+            <span class="compare-label">Dispositivo de creación necesario</span>
+            <div class="compare-grid">
+              <div class="compare-item">
+                <div class="compare-name">Simple</div>
+                <div class="compare-val">Ninguno</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Avanzada</div>
+                <div class="compare-val">Cualquiera (software)</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Cualificada</div>
+                <div class="compare-val" style="color:var(--teal);">Dispositivo Cualificado (QSCD)</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Sello</div>
+                <div class="compare-val">Servidor / HSM / QSCD</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-row">
+            <span class="compare-label">Equivalencia a firma manuscrita</span>
+            <div class="compare-grid">
+              <div class="compare-item">
+                <div class="compare-name">Simple</div>
+                <div class="compare-val cross">No</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Avanzada</div>
+                <div class="compare-val cross">No (requiere prueba)</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Cualificada</div>
+                <div class="compare-val check" style="color:var(--success);">Sí (Presunción legal)</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Sello</div>
+                <div class="compare-val">No (Es para entidad)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-row">
+            <span class="compare-label">Tipo de Sujeto Destinado</span>
+            <div class="compare-grid">
+              <div class="compare-item">
+                <div class="compare-name">Simple</div>
+                <div class="compare-val">Físico o Jurídico</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Avanzada</div>
+                <div class="compare-val">Físico o Jurídico</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Cualificada</div>
+                <div class="compare-val">Persona Física / Representante</div>
+              </div>
+              <div class="compare-item">
+                <div class="compare-name">Sello</div>
+                <div class="compare-val" style="color:#a855f7;">Exclusivo Persona Jurídica</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 3: QUIZ -->
+    <section id="section-quiz" class="page-section">
+      
+      <!-- MENU DE INICIO DEL QUIZ -->
+      <div id="quiz-start-menu" class="card quiz-menu">
+        <div class="card-title" style="justify-content: center;">¡Pon a prueba tu conocimiento!</div>
+        <p class="feedback-text">
+          Responde a preguntas prácticas basadas en eIDAS y la Ley 6/2020. Elige el tipo de firma correspondiente a cada escenario.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+          <button class="btn" onclick="startQuiz(10)">
+            <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Práctica Rápida (10 preguntas)
+          </button>
+          <button class="btn btn-secondary" onclick="startQuiz(40)">
+            <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            Examen Completo (40 preguntas)
+          </button>
+        </div>
+      </div>
+
+      <!-- AREA ACTIVA DE PREGUNTAS -->
+      <div id="quiz-play-box" class="card" style="display: none;">
+        <div class="quiz-header-info">
+          <span id="quiz-q-counter">Pregunta 1 de 10</span>
+          <span id="quiz-score-badge" style="background: rgba(59, 130, 246, 0.15); color: var(--accent); padding: 4px 8px; border-radius: 8px; font-weight: bold;">Score: 0</span>
+        </div>
+        
+        <div class="progress-bar-container">
+          <div id="quiz-progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div id="quiz-question-text" class="question-text">
+          Cargando pregunta...
+        </div>
+
+        <div id="quiz-options" class="options-list">
+          <!-- Las opciones se generarán dinámicamente -->
+        </div>
+
+        <!-- Caja de explicación (Feedback) -->
+        <div id="quiz-feedback" class="feedback-box">
+          <div class="feedback-title">Explicación</div>
+          <div id="quiz-feedback-text" class="feedback-text">Detalle explicativo.</div>
+        </div>
+
+        <button id="quiz-next-btn" class="btn" style="margin-top: 15px; display: none;" onclick="nextQuestion()">
+          Siguiente Pregunta
+          <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- PANTALLA DE RESULTADOS -->
+      <div id="quiz-results-box" class="card results-card" style="display: none;">
+        <div class="card-title">Resultado del Test</div>
+        
+        <div id="results-circle-progress" class="results-circle">
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <div id="results-score-text" class="results-score">8/10</div>
+            <div id="results-percent-text" class="results-percentage">80% Aciertos</div>
+          </div>
+        </div>
+
+        <div id="results-rank" class="badge-rank">👑 Experto en eIDAS</div>
+        
+        <p id="results-comment" class="feedback-text" style="margin-top: 5px;">
+          ¡Excelente! Tienes un gran dominio de la normativa europea de firma electrónica.
+        </p>
+
+        <!-- Detalle de errores para revisión -->
+        <div id="results-errors-box" class="review-errors-container" style="display: none;">
+          <div style="font-family: var(--font-title); font-size: 0.95rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">
+            Revisión de respuestas falladas:
+          </div>
+          <div id="errors-list" style="display: flex; flex-direction: column; gap: 8px;">
+            <!-- Errores dinámicos -->
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 10px;">
+          <button class="btn" onclick="showQuizMenu()">Volver al Inicio</button>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- NAVEGACIÓN INFERIOR -->
+  <nav class="nav-bar">
+    <button id="tab-aprender" class="nav-tab active" onclick="switchTab('aprender')">
+      <svg viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      Aprender
+    </button>
+    <button id="tab-tabla" class="nav-tab" onclick="switchTab('tabla')">
+      <svg viewBox="0 0 24 24"><path d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+      Comparar
+    </button>
+    <button id="tab-quiz" class="nav-tab" onclick="switchTab('quiz')">
+      <svg viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.808 13.064a3 3 0 010-4.908M12 21V10m0 0a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg>
+      Quiz Game
+    </button>
+  </nav>
+
+  <!-- LÓGICA DEL PROGRAMA -->
+  <script>
+    // 40 PREGUNTAS DEL QUIZ
+    const questionsDatabase = [
+      {
+        q: "Una firma donde los datos se asocian de forma lógica pero sin garantías de vinculación única al firmante y con bajo nivel de seguridad.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 0,
+        explanation: "Es la definición básica de firma simple. No requiere comprobar la identidad única ni ofrece protección robusta de integridad."
+      },
+      {
+        q: "Realizas la firma de una solicitud oficial a la administración utilizando tu DNI electrónico (DNIe) físico insertado en un lector.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "El DNIe cuenta con un chip criptográfico considerado Dispositivo Cualificado de Creación de Firmas (QSCD) y emite certificados cualificados."
+      },
+      {
+        q: "Un sistema de facturación corporativo sella automáticamente en PDF todas las facturas de salida diarias a nombre de 'Empresa S.A.' sin interacción de empleados.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 3,
+        explanation: "El sello electrónico está expresamente diseñado para personas jurídicas y procesos automatizados donde no interviene un firmante físico."
+      },
+      {
+        q: "Introduces un código numérico temporal enviado a tu móvil (SMS OTP) para aceptar un contrato laboral digital en una plataforma especializada.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 1,
+        explanation: "La vinculación del número de teléfono y el envío al control exclusivo configuran una Firma Avanzada. No es cualificada porque no usa un chip/QSCD físico local del firmante ni certificado cualificado de firma."
+      },
+      {
+        q: "Aceptas las cookies y la política de privacidad de una web pulsando en el botón 'Entendido y Aceptar'.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 0,
+        explanation: "Un simple botón de aceptar se cataloga como firma electrónica simple, ya que asocia una acción del usuario a unos datos sin verificar su identidad única."
+      },
+      {
+        q: "Escribes tu nombre y puesto de trabajo al final de un correo electrónico ordinario.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 0,
+        explanation: "La firma en el cuerpo de un email es puramente declarativa y de bajo nivel de seguridad, correspondiendo a firma simple."
+      },
+      {
+        q: "Firmas una entrega en un terminal táctil de mensajería con un trazo manual que captura coordenadas, presión y velocidad del trazo.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 1,
+        explanation: "La captura de datos biométricos dinámicos permite identificar de forma única al firmante, constituyendo una Firma Electrónica Avanzada."
+      },
+      {
+        q: "Un certificado digital de servidor que autentica que el portal web de la Agencia Tributaria pertenece a la Administración Pública.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 3,
+        explanation: "Es un certificado para identificar a una persona jurídica de forma automatizada (Sello electrónico de administración pública)."
+      },
+      {
+        q: "¿Qué tipo de firma electrónica goza, por ley, del principio de equivalencia jurídica directa con la firma manuscrita tradicional en papel?",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "El Reglamento eIDAS determina que solo la firma electrónica cualificada tiene la equivalencia automática con la firma manuscrita."
+      },
+      {
+        q: "Firmas un documento con un token criptográfico HSM corporativo y un certificado cualificado a nombre de un apoderado de la empresa.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "Al basarse en un certificado cualificado de persona física/representante y un dispositivo cualificado (HSM), es una firma cualificada."
+      },
+      {
+        q: "Escaneas tu firma en un papel e insertas la imagen resultante (JPG/PNG) dentro de un archivo de Microsoft Word.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 0,
+        explanation: "Es una simple representación visual. No hay criptografía que asocie al firmante ni proteja de alteraciones, por lo tanto es una firma simple."
+      },
+      {
+        q: "La firma automática que aplica la Sede Electrónica de un Ayuntamiento para emitir un volante de empadronamiento digital a un ciudadano.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 3,
+        explanation: "Es una actuación administrativa automatizada identificada con un Sello Electrónico de la entidad (persona jurídica)."
+      },
+      {
+        q: "Firmas un trámite en la Sede del Gobierno utilizando 'Cl@ve Firma' (firma cualificada con certificado custodiado en la nube).",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "Cl@ve Firma utiliza certificados cualificados y almacenamiento seguro centralizado que actúa como dispositivo cualificado en la nube (QSCD)."
+      },
+      {
+        q: "Validar una transferencia en la app del banco presionando 'Confirmar' tras haber accedido mediante el lector de huella de tu propio móvil.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 1,
+        explanation: "Es una firma avanzada porque identifica al usuario mediante datos biométricos asociados de forma única a su terminal registrado."
+      },
+      {
+        q: "Un sistema de firma que garantiza la integridad documental y vinculación al firmante, pero no cuenta con un certificado expedido por un PSEC cualificado.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 1,
+        explanation: "Si cumple las condiciones técnicas del artículo 26 del eIDAS pero carece de certificado cualificado, es una firma Avanzada."
+      },
+      {
+        q: "¿Cuál firma requiere obligatoriamente que el prestador de servicios verifique de forma presencial (o videoconferencia homologada) la identidad del titular?",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "Para expedir un certificado cualificado de firma (requisito de la firma cualificada), se exige la máxima comprobación de identidad."
+      },
+      {
+        q: "Para automatizar la emisión masiva de 50.000 nóminas digitales mensuales en formato PDF, la empresa debe aplicar un...",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 3,
+        explanation: "La automatización masiva en nombre de la empresa sin intervención de firma humana requiere el Certificado de Sello."
+      },
+      {
+        q: "Una firma realizada dibujando con el dedo en un dispositivo móvil común al recibir un paquete (sin capturar datos biométricos avanzados de presión o velocidad).",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 0,
+        explanation: "Al no registrar datos biométricos precisos ni poder asegurar de forma única la autoría, se cataloga a efectos prácticos como firma simple."
+      },
+      {
+        q: "Una firma avanzada creada mediante un chip criptográfico seguro homologado por un organismo de auditoría de la Unión Europea.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "La combinación de firma avanzada, dispositivo homologado (QSCD) y certificado cualificado produce una firma Cualificada."
+      },
+      {
+        q: "La firma que realizas en un portal privado autenticándote únicamente con tu dirección de correo electrónico y una contraseña temporal enviada a dicho correo.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 0,
+        explanation: "Es una firma simple. El correo electrónico por sí solo no garantiza vinculación única ni control exclusivo bajo los criterios estrictos del eIDAS."
+      },
+      {
+        q: "El tipo de firma que permite detectar de manera clara e inequívoca cualquier modificación posterior que sufra el documento firmado.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 1, // También cualificada lo es, pero en las opciones Avanzada es la respuesta técnica base (requisito Art 26)
+        explanation: "Garantizar la integridad frente a modificaciones posteriores es una de las 4 condiciones básicas de la Firma Avanzada (y por extensión la cualificada)."
+      },
+      {
+        q: "El sello que inserta de forma automática una base de datos Oracle en sus ficheros log para certificar su origen de auditoría interna corporativa.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 3,
+        explanation: "Es un sello electrónico corporativo (para certificar origen de datos por una persona jurídica de forma automatizada)."
+      },
+      {
+        q: "Un tipo de certificado digital que NO vincula a un ciudadano individual, sino a una entidad fiscal o mercantil.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 3,
+        explanation: "Se trata de un certificado de Sello Electrónico, destinado a identificar personas jurídicas corporativas."
+      },
+      {
+        q: "Firmar un documento subido a Google Drive escribiendo 'Aceptado por Juan Pérez' en un comentario del documento.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 0,
+        explanation: "Es una firma electrónica simple. Asocia texto al documento pero no ofrece garantías técnicas de identidad ni de no alteración."
+      },
+      {
+        q: "Firma realizada con un certificado digital cualificado descargado en formato archivo (.p12/.pfx) en el navegador web del usuario (sin tarjeta ni USB criptográfico).",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 1,
+        explanation: "Al no estar almacenado en un dispositivo físico seguro (QSCD) tipo tarjeta o token HSM, no cumple la condición de firma cualificada, degradándose a Firma Avanzada."
+      },
+      {
+        q: "Un sistema de firma que requiere el uso obligatorio de biometría facial en 3D para desbloquear el certificado y firmar un documento.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 1,
+        explanation: "Es una firma avanzada debido al fuerte vínculo de identificación biométrica única del firmante bajo su control."
+      },
+      {
+        q: "Un certificado emitido para validar el origen y asegurar la no alteración del código de software distribuido por Microsoft Corp.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 3,
+        explanation: "Es un certificado de sello (en este caso sello de código/persona jurídica) para garantizar el origen del software de la corporación."
+      },
+      {
+        q: "Tipo de firma electrónica que ofrece el menor nivel de seguridad legal y que suele requerir peritajes complejos en caso de litigio judicial.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 0,
+        explanation: "La firma electrónica simple, al carecer de garantías criptográficas fuertes integradas, tiene un valor probatorio débil por sí sola."
+      },
+      {
+        q: "Un acuerdo comercial firmado mediante DocuSign con doble factor de autenticación (Email + llamada de voz verificadora).",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 1,
+        explanation: "Se considera firma avanzada por tener evidencias de identificación inequívoca del firmante bajo su control exclusivo temporal."
+      },
+      {
+        q: "¿Qué firma cuenta con el beneficio legal del 'reconocimiento mutuo transfronterizo' obligatorio en cualquier estado de la UE?",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "La firma cualificada goza de reconocimiento mutuo automático garantizado en todo el territorio europeo según el Reglamento eIDAS."
+      },
+      {
+        q: "Una entidad financiera sella todos sus registros históricos digitalizados para asegurar a los auditores externos que los PDFs no se han alterado desde su escaneo.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 3,
+        explanation: "La garantía de procedencia e integridad a nivel corporativo automatizado se realiza con un Sello Electrónico."
+      },
+      {
+        q: "Firma digital realizada utilizando el chip criptográfico de una tarjeta inteligente emitida por un colegio profesional oficial de médicos.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "El uso de la tarjeta criptográfica (QSCD) junto al certificado cualificado emitido por el PSEC otorga el estatus de firma cualificada."
+      },
+      {
+        q: "¿Qué firma electrónica cumple con todos los requisitos del artículo 26 de eIDAS pero se realiza sin un hardware criptográfico homologado?",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 1,
+        explanation: "La firma electrónica avanzada cumple con el artículo 26 pero no requiere hardware homologado de firma (QSCD)."
+      },
+      {
+        q: "Firmar una petición pública en una web introduciendo únicamente tu nombre, apellidos y dirección de correo electrónico.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 0,
+        explanation: "Es una firma simple, no hay mecanismos técnicos para impedir modificaciones posteriores del documento ni asociarte unívocamente."
+      },
+      {
+        q: "Firma electrónica efectuada por un notario utilizando su tarjeta oficial de firma digital provista por el Consejo General del Notariado.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "El certificado de firma notarial almacenado en dispositivo físico seguro constituye una firma electrónica Cualificada."
+      },
+      {
+        q: "Para obtener el certificado que permite generar este tipo de firma, el PSEC debe figurar de manera obligatoria en la Lista de Confianza Nacional (TSL).",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "La firma cualificada requiere de un certificado cualificado emitido por un prestador de servicios de confianza cualificado presente en la lista oficial (TSL)."
+      },
+      {
+        q: "Un certificado digital de sello electrónico sirve para firmar documentos en representación de:",
+        options: ["Personas Físicas", "Personas Jurídicas", "Dispositivos IoT únicamente", "Servidores web solamente"],
+        correct: 1,
+        explanation: "El certificado de sello electrónico identifica exclusivamente a personas jurídicas (empresas, asociaciones, entes públicos)."
+      },
+      {
+        q: "El Reglamento eIDAS indica que si un trámite exige un sello electrónico cualificado de una empresa, también debe ser aceptable una:",
+        options: ["Firma Simple del gerente", "Firma Cualificada del representante legal", "Firma Avanzada del informático", "Firma manuscrita escaneada"],
+        correct: 1,
+        explanation: "Se debe aceptar una firma cualificada del representante legal autorizado de dicha persona jurídica en su lugar (Art. eIDAS)."
+      },
+      {
+        q: "Firma en la que las claves criptográficas son generadas y custodiadas por un tercero (PSEC) en un HSM centralizado, permitiendo al usuario firmar desde su móvil de forma segura y cualificada.",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 2,
+        explanation: "Es la definición de firma cualificada centralizada en la nube, donde el HSM del prestador cualificado actúa como QSCD remoto."
+      },
+      {
+        q: "Firma en un documento PDF utilizando un certificado autofirmado generado localmente en tu ordenador con Adobe Acrobat Reader (sin validez pública).",
+        options: ["Firma Electrónica Simple", "Firma Avanzada (Autorizada)", "Firma Electrónica Cualificada", "Certificado de Sello Electrónico"],
+        correct: 1,
+        explanation: "Cumple las propiedades técnicas de firma avanzada (criptografía asimétrica, vinculación, detección de cambios), pero carece del certificado cualificado para ser cualificada."
+      }
+    ];
+
+    // VARIABLES DE ESTADO DEL QUIZ
+    let currentQuestions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let answersLog = []; // { questionIndex, selectedIndex, correctIndex }
+
+    // CONTROL DE PESTAÑAS (TAB SYSTEM)
+    function switchTab(tabId) {
+      // Remover clase active de pestañas y secciones
+      document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+
+      // Activar la seleccionada
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.getElementById('section-' + tabId).classList.add('active');
+
+      // Scroll arriba al cambiar de pestaña
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // INICIAR EL QUIZ
+    function startQuiz(numQuestions) {
+      score = 0;
+      currentQuestionIndex = 0;
+      answersLog = [];
+      
+      // Mezclar las preguntas de la base de datos y coger el número deseado
+      const shuffled = [...questionsDatabase].sort(() => 0.5 - Math.random());
+      currentQuestions = shuffled.slice(0, numQuestions);
+
+      // Cambiar vistas
+      document.getElementById('quiz-start-menu').style.display = 'none';
+      document.getElementById('quiz-results-box').style.display = 'none';
+      document.getElementById('quiz-play-box').style.display = 'flex';
+
+      showQuestion();
+    }
+
+    // MOSTRAR PREGUNTA ACTUAL
+    function showQuestion() {
+      const qData = currentQuestions[currentQuestionIndex];
+      
+      // Actualizar info de cabecera
+      document.getElementById('quiz-q-counter').innerText = `Pregunta ${currentQuestionIndex + 1} de ${currentQuestions.length}`;
+      document.getElementById('quiz-score-badge').innerText = `Score: ${score}`;
+      
+      // Barra de progreso
+      const progressPercent = (currentQuestionIndex / currentQuestions.length) * 100;
+      document.getElementById('quiz-progress-bar').style.width = progressPercent + '%';
+
+      // Texto de la pregunta
+      document.getElementById('quiz-question-text').innerText = qData.q;
+
+      // Opciones
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      
+      qData.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.onclick = () => selectOption(idx);
+        btn.innerHTML = `
+          <span>${opt}</span>
+          <div class="option-icon"></div>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Ocultar feedback y botón siguiente
+      document.getElementById('quiz-feedback').style.display = 'none';
+      document.getElementById('quiz-next-btn').style.display = 'none';
+    }
+
+    // SELECCIONAR OPCIÓN
+    function selectOption(selectedIndex) {
+      const qData = currentQuestions[currentQuestionIndex];
+      const options = document.getElementById('quiz-options').children;
+      
+      // Deshabilitar todos los botones
+      for (let i = 0; i < options.length; i++) {
+        options[i].classList.add('disabled');
+      }
+
+      // Marcar correcto e incorrecto
+      if (selectedIndex === qData.correct) {
+        options[selectedIndex].classList.add('correct');
+        score++;
+        document.getElementById('quiz-score-badge').innerText = `Score: ${score}`;
+      } else {
+        options[selectedIndex].classList.add('incorrect');
+        options[qData.correct].classList.add('correct');
+      }
+
+      // Guardar log
+      answersLog.push({
+        question: qData.q,
+        selected: qData.options[selectedIndex],
+        correct: qData.options[qData.correct],
+        explanation: qData.explanation,
+        isCorrect: selectedIndex === qData.correct
+      });
+
+      // Mostrar feedback explicativo
+      const feedbackBox = document.getElementById('quiz-feedback');
+      const feedbackText = document.getElementById('quiz-feedback-text');
+      feedbackText.innerText = qData.explanation;
+      feedbackBox.style.display = 'flex';
+
+      // Mostrar botón de siguiente
+      document.getElementById('quiz-next-btn').style.display = 'inline-flex';
+    }
+
+    // SIGUIENTE PREGUNTA
+    function nextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < currentQuestions.length) {
+        showQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // PANTALLA DE RESULTADOS
+    function showResults() {
+      document.getElementById('quiz-play-box').style.display = 'none';
+      const resultsBox = document.getElementById('quiz-results-box');
+      resultsBox.style.display = 'flex';
+
+      // Puntuación
+      const total = currentQuestions.length;
+      document.getElementById('results-score-text').innerText = `${score}/${total}`;
+      
+      const percentage = Math.round((score / total) * 100);
+      document.getElementById('results-percent-text').innerText = `${percentage}% Aciertos`;
+
+      // Actualizar círculo de progreso cónico
+      const circle = document.getElementById('results-circle-progress');
+      circle.style.background = `radial-gradient(circle, var(--bg-card) 55%, transparent 56%), conic-gradient(var(--accent) ${percentage * 3.6}deg, var(--border) 0deg)`;
+
+      // Definir rango
+      const rankBadge = document.getElementById('results-rank');
+      const commentText = document.getElementById('results-comment');
+      
+      if (percentage === 100) {
+        rankBadge.innerText = "👑 Experto en eIDAS (100%)";
+        rankBadge.style.color = "var(--teal)";
+        rankBadge.style.borderColor = "var(--teal)";
+        rankBadge.style.backgroundColor = "var(--teal-glow)";
+        commentText.innerText = "¡Perfecto! Tienes un dominio absoluto de la legislación y la técnica de las firmas electrónicas.";
+      } else if (percentage >= 80) {
+        rankBadge.innerText = "⭐️ Nivel Profesional";
+        rankBadge.style.color = "var(--success)";
+        rankBadge.style.borderColor = "var(--success)";
+        rankBadge.style.backgroundColor = "var(--success-glow)";
+        commentText.innerText = "¡Excelente resultado! Identificas con precisión los requisitos y casos de uso.";
+      } else if (percentage >= 50) {
+        rankBadge.innerText = "📖 En Aprendizaje";
+        rankBadge.style.color = "var(--accent)";
+        rankBadge.style.borderColor = "var(--accent)";
+        rankBadge.style.backgroundColor = "var(--accent-glow)";
+        commentText.innerText = "Buen intento. Tienes claras las bases pero te vendría bien repasar algunos escenarios específicos.";
+      } else {
+        rankBadge.innerText = "⚠️ Repaso Requerido";
+        rankBadge.style.color = "var(--error)";
+        rankBadge.style.borderColor = "var(--error)";
+        rankBadge.style.backgroundColor = "var(--error-glow)";
+        commentText.innerText = "Te recomendamos revisar la sección 'Aprender' para consolidar los conceptos clave.";
+      }
+
+      // Detalle de errores
+      const errorsBox = document.getElementById('results-errors-box');
+      const errorsList = document.getElementById('errors-list');
+      errorsList.innerHTML = '';
+      
+      const incorrectAnswers = answersLog.filter(x => !x.isCorrect);
+      
+      if (incorrectAnswers.length > 0) {
+        errorsBox.style.display = 'block';
+        incorrectAnswers.forEach(err => {
+          const item = document.createElement('div');
+          item.className = 'error-review-item';
+          item.innerHTML = `
+            <div class="error-review-q">${err.question}</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">Marcaste: <span style="color:var(--error);">${err.selected}</span></div>
+            <div class="error-review-ans">Correcta: ${err.correct}</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px; font-style:italic;">${err.explanation}</div>
+          `;
+          errorsList.appendChild(item);
+        });
+      } else {
+        errorsBox.style.display = 'none';
+      }
+    }
+
+    // VOLVER AL INICIO DEL QUIZ
+    function showQuizMenu() {
+      document.getElementById('quiz-results-box').style.display = 'none';
+      document.getElementById('quiz-start-menu').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
